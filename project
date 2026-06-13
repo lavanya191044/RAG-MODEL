@@ -1,0 +1,414 @@
+{
+ "cells": [
+  {
+   "cell_type": "code",
+   "execution_count": 1,
+   "id": "424137d4-b878-465c-b760-e941c270a30b",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stderr",
+     "output_type": "stream",
+     "text": [
+      "Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n",
+      "The plugin langchain_docling will not be loaded because Docling is being executed with allow_external_plugins=false.\n",
+      "The plugin langchain_docling will not be loaded because Docling is being executed with allow_external_plugins=false.\n",
+      "\u001b[32m[INFO] 2026-06-13 10:47:29,420 [RapidOCR] base.py:22: Using engine_name: onnxruntime\u001b[0m\n",
+      "\u001b[32m[INFO] 2026-06-13 10:47:29,468 [RapidOCR] download_file.py:60: File exists and is valid: C:\\Users\\ADMIN\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\rapidocr\\models\\ch_PP-OCRv4_det_mobile.onnx\u001b[0m\n",
+      "\u001b[32m[INFO] 2026-06-13 10:47:29,469 [RapidOCR] main.py:65: Using C:\\Users\\ADMIN\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\rapidocr\\models\\ch_PP-OCRv4_det_mobile.onnx\u001b[0m\n",
+      "\u001b[32m[INFO] 2026-06-13 10:47:29,759 [RapidOCR] base.py:22: Using engine_name: onnxruntime\u001b[0m\n",
+      "\u001b[32m[INFO] 2026-06-13 10:47:29,792 [RapidOCR] download_file.py:60: File exists and is valid: C:\\Users\\ADMIN\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\rapidocr\\models\\ch_ppocr_mobile_v2.0_cls_mobile.onnx\u001b[0m\n",
+      "\u001b[32m[INFO] 2026-06-13 10:47:29,793 [RapidOCR] main.py:65: Using C:\\Users\\ADMIN\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\rapidocr\\models\\ch_ppocr_mobile_v2.0_cls_mobile.onnx\u001b[0m\n",
+      "\u001b[32m[INFO] 2026-06-13 10:47:29,857 [RapidOCR] base.py:22: Using engine_name: onnxruntime\u001b[0m\n",
+      "\u001b[32m[INFO] 2026-06-13 10:47:29,924 [RapidOCR] download_file.py:60: File exists and is valid: C:\\Users\\ADMIN\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\rapidocr\\models\\ch_PP-OCRv4_rec_mobile.onnx\u001b[0m\n",
+      "\u001b[32m[INFO] 2026-06-13 10:47:29,925 [RapidOCR] main.py:65: Using C:\\Users\\ADMIN\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\rapidocr\\models\\ch_PP-OCRv4_rec_mobile.onnx\u001b[0m\n",
+      "The plugin langchain_docling will not be loaded because Docling is being executed with allow_external_plugins=false.\n"
+     ]
+    },
+    {
+     "data": {
+      "application/vnd.jupyter.widget-view+json": {
+       "model_id": "ae42f9abc2be4cdebb3a7a0a2a5bbb67",
+       "version_major": 2,
+       "version_minor": 0
+      },
+      "text/plain": [
+       "Loading weights:   0%|          | 0/770 [00:00<?, ?it/s]"
+      ]
+     },
+     "metadata": {},
+     "output_type": "display_data"
+    },
+    {
+     "name": "stderr",
+     "output_type": "stream",
+     "text": [
+      "The plugin langchain_docling will not be loaded because Docling is being executed with allow_external_plugins=false.\n"
+     ]
+    }
+   ],
+   "source": [
+    "import ollama\n",
+    "from langchain_docling.loader import DoclingLoader\n",
+    "\n",
+    "model = \"llama3:8b\"\n",
+    "\n",
+    "FILE_PATH = r\"C:/Users/ADMIN/Desktop/cover(demo).pdf\"\n",
+    "loader = DoclingLoader(file_path=FILE_PATH)\n",
+    "docs = loader.load()\n"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 2,
+   "id": "953e0da4-158b-4a1e-83b8-7480ba698865",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "from langchain_text_splitters import RecursiveCharacterTextSplitter\n",
+    "text_splitter = RecursiveCharacterTextSplitter(chunk_size=200,chunk_overlap=60)\n",
+    "texts = text_splitter.split_documents(docs)"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 3,
+   "id": "d3c52a75-ce79-41a5-8f4e-39d86faa9ebc",
+   "metadata": {},
+   "outputs": [
+    {
+     "data": {
+      "text/plain": [
+       "Document(metadata={'source': 'C:/Users/ADMIN/Desktop/cover(demo).pdf', 'dl_meta': {'schema_name': 'docling_core.transforms.chunker.DocMeta', 'version': '1.0.0', 'doc_items': [{'self_ref': '#/texts/0', 'parent': {'$ref': '#/body'}, 'children': [], 'content_layer': 'body', 'label': 'text', 'prov': [{'page_no': 1, 'bbox': {'l': 72.024, 't': 767.7599829101563, 'r': 523.1128, 'b': 595.7799829101563, 'coord_origin': 'BOTTOMLEFT'}, 'charspan': [0, 890]}]}], 'origin': {'mimetype': 'application/pdf', 'binary_hash': 6874635758760870589, 'filename': 'cover(demo).pdf'}}}, page_content='around a simple principle: machine learning models are only as valuable as the production pipelines supporting them. I specialize in designing, training, and deploying scalable architectures that')"
+      ]
+     },
+     "execution_count": 3,
+     "metadata": {},
+     "output_type": "execute_result"
+    }
+   ],
+   "source": [
+    "texts[0]\n",
+    "texts[1]"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 4,
+   "id": "f9b4a3f0-cd68-4ff6-872e-babea1012cca",
+   "metadata": {},
+   "outputs": [
+    {
+     "data": {
+      "application/vnd.jupyter.widget-view+json": {
+       "model_id": "80867052954f4f268baaf3f160ceccbc",
+       "version_major": 2,
+       "version_minor": 0
+      },
+      "text/plain": [
+       "Loading weights:   0%|          | 0/391 [00:00<?, ?it/s]"
+      ]
+     },
+     "metadata": {},
+     "output_type": "display_data"
+    }
+   ],
+   "source": [
+    "\n",
+    "from langchain_huggingface import HuggingFaceEmbeddings\n",
+    "embeddings =HuggingFaceEmbeddings(model_name=\"BAAI/bge-large-en-v1.5\")"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 5,
+   "id": "b8947ecf-d69f-4ff5-b1ff-9a6640bea875",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "from langchain_chroma import Chroma\n",
+    "\n",
+    "vector_store=Chroma(\n",
+    "    collection_name=\"sample_RAG\",\n",
+    "    embedding_function=embeddings,\n",
+    "    persist_directory=\"./chroma_langchain_db\",\n",
+    ")"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 6,
+   "id": "585897e9-8fa0-4309-81a4-f26eb6c2e0f6",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "0\n"
+     ]
+    }
+   ],
+   "source": [
+    "print(vector_store._collection.count())\n"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 8,
+   "id": "31e3e411-6725-4cc6-8274-8460d0781902",
+   "metadata": {
+    "collapsed": true,
+    "jupyter": {
+     "outputs_hidden": true
+    }
+   },
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "Requirement already satisfied: langchain-community in c:\\users\\admin\\appdata\\local\\programs\\python\\python314\\lib\\site-packages (0.4.2)\n",
+      "Requirement already satisfied: aiohttp<4.0.0,>=3.8.3 in c:\\users\\admin\\appdata\\local\\programs\\python\\python314\\lib\\site-packages (from langchain-community) (3.14.1)\n",
+      "Requirement already satisfied: httpx-sse<1.0.0,>=0.4.0 in c:\\users\\admin\\appdata\\local\\programs\\python\\python314\\lib\\site-packages (from langchain-community) (0.4.3)\n",
+      "Requirement already satisfied: langchain-classic<2.0.0,>=1.0.7 in c:\\users\\admin\\appdata\\local\\programs\\python\\python314\\lib\\site-packages (from langchain-community) (1.0.8)\n",
+      "Requirement already satisfied: langchain-core<2.0.0,>=1.4.0 in c:\\users\\admin\\appdata\\local\\programs\\python\\python314\\lib\\site-packages (from langchain-community) (1.4.7)\n",
+      "Requirement already satisfied: langsmith<1.0.0,>=0.1.125 in c:\\users\\admin\\appdata\\local\\programs\\python\\python314\\lib\\site-packages (from langchain-community) (0.8.14)\n",
+      "Requirement already satisfied: numpy>=2.1.0 in c:\\users\\admin\\appdata\\local\\programs\\python\\python314\\lib\\site-packages (from langchain-community) (2.4.2)\n",
+      "Requirement already satisfied: pydantic-settings<3.0.0,>=2.10.1 in c:\\users\\admin\\appdata\\local\\programs\\python\\python314\\lib\\site-packages (from langchain-community) (2.14.1)\n",
+      "Requirement already satisfied: pyyaml<7.0.0,>=5.3.0 in c:\\users\\admin\\appdata\\local\\programs\\python\\python314\\lib\\site-packages (from langchain-community) (6.0.3)\n",
+      "Requirement already satisfied: requests<3.0.0,>=2.32.5 in c:\\users\\admin\\appdata\\local\\programs\\python\\python314\\lib\\site-packages (from langchain-community) (2.34.2)\n",
+      "Requirement already satisfied: sqlalchemy<3.0.0,>=1.4.0 in c:\\users\\admin\\appdata\\local\\programs\\python\\python314\\lib\\site-packages (from langchain-community) (2.0.50)\n",
+      "Requirement already satisfied: tenacity!=8.4.0,<10.0.0,>=8.1.0 in c:\\users\\admin\\appdata\\local\\programs\\python\\python314\\lib\\site-packages (from langchain-community) (9.1.4)\n",
+      "Requirement already satisfied: aiohappyeyeballs>=2.5.0 in c:\\users\\admin\\appdata\\local\\programs\\python\\python314\\lib\\site-packages (from aiohttp<4.0.0,>=3.8.3->langchain-community) (2.6.2)\n",
+      "Requirement already satisfied: aiosignal>=1.4.0 in c:\\users\\admin\\appdata\\local\\programs\\python\\python314\\lib\\site-packages (from aiohttp<4.0.0,>=3.8.3->langchain-community) (1.4.0)\n",
+      "Requirement already satisfied: attrs>=17.3.0 in c:\\users\\admin\\appdata\\local\\programs\\python\\python314\\lib\\site-packages (from aiohttp<4.0.0,>=3.8.3->langchain-community) (26.1.0)\n",
+      "Requirement already satisfied: frozenlist>=1.1.1 in c:\\users\\admin\\appdata\\local\\programs\\python\\python314\\lib\\site-packages (from aiohttp<4.0.0,>=3.8.3->langchain-community) (1.8.0)\n",
+      "Requirement already satisfied: multidict<7.0,>=4.5 in c:\\users\\admin\\appdata\\local\\programs\\python\\python314\\lib\\site-packages (from aiohttp<4.0.0,>=3.8.3->langchain-community) (6.7.1)\n",
+      "Requirement already satisfied: propcache>=0.2.0 in c:\\users\\admin\\appdata\\local\\programs\\python\\python314\\lib\\site-packages (from aiohttp<4.0.0,>=3.8.3->langchain-community) (0.5.2)\n",
+      "Requirement already satisfied: yarl<2.0,>=1.17.0 in c:\\users\\admin\\appdata\\local\\programs\\python\\python314\\lib\\site-packages (from aiohttp<4.0.0,>=3.8.3->langchain-community) (1.24.2)\n",
+      "Requirement already satisfied: langchain-text-splitters<2.0.0,>=1.1.2 in c:\\users\\admin\\appdata\\local\\programs\\python\\python314\\lib\\site-packages (from langchain-classic<2.0.0,>=1.0.7->langchain-community) (1.1.2)\n",
+      "Requirement already satisfied: pydantic<3.0.0,>=2.7.4 in c:\\users\\admin\\appdata\\local\\programs\\python\\python314\\lib\\site-packages (from langchain-classic<2.0.0,>=1.0.7->langchain-community) (2.13.4)\n",
+      "Requirement already satisfied: jsonpatch<2.0.0,>=1.33.0 in c:\\users\\admin\\appdata\\local\\programs\\python\\python314\\lib\\site-packages (from langchain-core<2.0.0,>=1.4.0->langchain-community) (1.33)\n",
+      "Requirement already satisfied: langchain-protocol>=0.0.14 in c:\\users\\admin\\appdata\\local\\programs\\python\\python314\\lib\\site-packages (from langchain-core<2.0.0,>=1.4.0->langchain-community) (0.0.16)\n",
+      "Requirement already satisfied: packaging>=23.2.0 in c:\\users\\admin\\appdata\\local\\programs\\python\\python314\\lib\\site-packages (from langchain-core<2.0.0,>=1.4.0->langchain-community) (24.2)\n",
+      "Requirement already satisfied: typing-extensions<5.0.0,>=4.7.0 in c:\\users\\admin\\appdata\\local\\programs\\python\\python314\\lib\\site-packages (from langchain-core<2.0.0,>=1.4.0->langchain-community) (4.15.0)\n",
+      "Requirement already satisfied: uuid-utils<1.0,>=0.12.0 in c:\\users\\admin\\appdata\\local\\programs\\python\\python314\\lib\\site-packages (from langchain-core<2.0.0,>=1.4.0->langchain-community) (0.16.0)\n",
+      "Requirement already satisfied: jsonpointer>=1.9 in c:\\users\\admin\\appdata\\local\\programs\\python\\python314\\lib\\site-packages (from jsonpatch<2.0.0,>=1.33.0->langchain-core<2.0.0,>=1.4.0->langchain-community) (3.1.1)\n",
+      "Requirement already satisfied: httpx<1,>=0.23.0 in c:\\users\\admin\\appdata\\local\\programs\\python\\python314\\lib\\site-packages (from langsmith<1.0.0,>=0.1.125->langchain-community) (0.28.1)\n",
+      "Requirement already satisfied: orjson>=3.9.14 in c:\\users\\admin\\appdata\\local\\programs\\python\\python314\\lib\\site-packages (from langsmith<1.0.0,>=0.1.125->langchain-community) (3.11.9)\n",
+      "Requirement already satisfied: requests-toolbelt>=1.0.0 in c:\\users\\admin\\appdata\\local\\programs\\python\\python314\\lib\\site-packages (from langsmith<1.0.0,>=0.1.125->langchain-community) (1.0.0)\n",
+      "Requirement already satisfied: websockets>=15.0 in c:\\users\\admin\\appdata\\local\\programs\\python\\python314\\lib\\site-packages (from langsmith<1.0.0,>=0.1.125->langchain-community) (15.0.1)\n",
+      "Requirement already satisfied: xxhash>=3.0.0 in c:\\users\\admin\\appdata\\local\\programs\\python\\python314\\lib\\site-packages (from langsmith<1.0.0,>=0.1.125->langchain-community) (3.7.0)\n",
+      "Requirement already satisfied: zstandard>=0.23.0 in c:\\users\\admin\\appdata\\local\\programs\\python\\python314\\lib\\site-packages (from langsmith<1.0.0,>=0.1.125->langchain-community) (0.25.0)\n",
+      "Requirement already satisfied: anyio in c:\\users\\admin\\appdata\\local\\programs\\python\\python314\\lib\\site-packages (from httpx<1,>=0.23.0->langsmith<1.0.0,>=0.1.125->langchain-community) (4.13.0)\n",
+      "Requirement already satisfied: certifi in c:\\users\\admin\\appdata\\local\\programs\\python\\python314\\lib\\site-packages (from httpx<1,>=0.23.0->langsmith<1.0.0,>=0.1.125->langchain-community) (2026.5.20)\n",
+      "Requirement already satisfied: httpcore==1.* in c:\\users\\admin\\appdata\\local\\programs\\python\\python314\\lib\\site-packages (from httpx<1,>=0.23.0->langsmith<1.0.0,>=0.1.125->langchain-community) (1.0.9)\n",
+      "Requirement already satisfied: idna in c:\\users\\admin\\appdata\\local\\programs\\python\\python314\\lib\\site-packages (from httpx<1,>=0.23.0->langsmith<1.0.0,>=0.1.125->langchain-community) (3.18)\n",
+      "Requirement already satisfied: h11>=0.16 in c:\\users\\admin\\appdata\\local\\programs\\python\\python314\\lib\\site-packages (from httpcore==1.*->httpx<1,>=0.23.0->langsmith<1.0.0,>=0.1.125->langchain-community) (0.16.0)\n",
+      "Requirement already satisfied: annotated-types>=0.6.0 in c:\\users\\admin\\appdata\\local\\programs\\python\\python314\\lib\\site-packages (from pydantic<3.0.0,>=2.7.4->langchain-classic<2.0.0,>=1.0.7->langchain-community) (0.7.0)\n",
+      "Requirement already satisfied: pydantic-core==2.46.4 in c:\\users\\admin\\appdata\\local\\programs\\python\\python314\\lib\\site-packages (from pydantic<3.0.0,>=2.7.4->langchain-classic<2.0.0,>=1.0.7->langchain-community) (2.46.4)\n",
+      "Requirement already satisfied: typing-inspection>=0.4.2 in c:\\users\\admin\\appdata\\local\\programs\\python\\python314\\lib\\site-packages (from pydantic<3.0.0,>=2.7.4->langchain-classic<2.0.0,>=1.0.7->langchain-community) (0.4.2)\n",
+      "Requirement already satisfied: python-dotenv>=0.21.0 in c:\\users\\admin\\appdata\\local\\programs\\python\\python314\\lib\\site-packages (from pydantic-settings<3.0.0,>=2.10.1->langchain-community) (1.2.2)\n",
+      "Requirement already satisfied: charset_normalizer<4,>=2 in c:\\users\\admin\\appdata\\local\\programs\\python\\python314\\lib\\site-packages (from requests<3.0.0,>=2.32.5->langchain-community) (3.4.7)\n",
+      "Requirement already satisfied: urllib3<3,>=1.26 in c:\\users\\admin\\appdata\\local\\programs\\python\\python314\\lib\\site-packages (from requests<3.0.0,>=2.32.5->langchain-community) (2.7.0)\n",
+      "Requirement already satisfied: greenlet>=1 in c:\\users\\admin\\appdata\\local\\programs\\python\\python314\\lib\\site-packages (from sqlalchemy<3.0.0,>=1.4.0->langchain-community) (3.5.1)\n",
+      "Note: you may need to restart the kernel to use updated packages.\n"
+     ]
+    },
+    {
+     "name": "stderr",
+     "output_type": "stream",
+     "text": [
+      "\n",
+      "[notice] A new release of pip is available: 25.3 -> 26.1.2\n",
+      "[notice] To update, run: python.exe -m pip install --upgrade pip\n"
+     ]
+    }
+   ],
+   "source": [
+    "pip install langchain-community"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 9,
+   "id": "3de57fce-2e99-46e9-a67b-38bc6cb0c178",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "from langchain_community.vectorstores.utils import filter_complex_metadata\n",
+    "texts = filter_complex_metadata(texts)"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 10,
+   "id": "b832d646-e186-4696-b7ee-35d6a47966d7",
+   "metadata": {},
+   "outputs": [
+    {
+     "data": {
+      "text/plain": [
+       "['4f0711b7-7765-4c64-a025-c47507cd0892',\n",
+       " '03608d7c-b298-4db8-9c96-2d9d5b959473',\n",
+       " 'b66b4b87-57ff-4beb-9599-b5fab2fcfa20',\n",
+       " '2e1dbdfd-4090-4e2a-8d18-a336904c3ebd',\n",
+       " 'b41be5b4-c277-4eed-ac1c-07e2b67fa716',\n",
+       " '1dbdcb11-52ed-4392-842b-a42ada0e9360',\n",
+       " '15f82fa2-da21-437d-8eb5-e0b7f15d5f21',\n",
+       " '7d2b6356-63ef-4ef7-95ab-1d95d7ff8d23',\n",
+       " 'ee08b2b3-ec80-455e-802c-53225d578873',\n",
+       " '6a8a36d8-6780-4cd6-b4fd-81622bfb13ee',\n",
+       " '296ab7ec-a673-450b-ad38-262efb8fa965',\n",
+       " 'f4b87df0-1969-4300-97fb-b2476954b8eb',\n",
+       " '212f29bc-c3e1-4abf-8725-b3972a099309',\n",
+       " 'edc8b076-70d5-4e1c-9232-1cf2e74bc7a9',\n",
+       " 'c5197bcc-dbe9-4f6a-9345-a79181ebb0bd',\n",
+       " '49594cd4-c2ea-4ba1-a320-060183426825',\n",
+       " '26ef3c06-1800-49d9-88de-74f7cb9a6d15',\n",
+       " '7339f4a2-f4e3-45dd-977b-cc021642ffd9',\n",
+       " 'bcf11ed8-bc44-42cb-b8a7-b6eb2c00ecbf',\n",
+       " '676711fd-5ba2-479f-9183-a34b3b13a191']"
+      ]
+     },
+     "execution_count": 10,
+     "metadata": {},
+     "output_type": "execute_result"
+    }
+   ],
+   "source": [
+    "vector_store.add_documents(texts)"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 11,
+   "id": "3482996f-e63e-49ea-934c-7302ece9500c",
+   "metadata": {},
+   "outputs": [
+    {
+     "data": {
+      "text/plain": [
+       "20"
+      ]
+     },
+     "execution_count": 11,
+     "metadata": {},
+     "output_type": "execute_result"
+    }
+   ],
+   "source": [
+    "vector_store._collection.count()"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 12,
+   "id": "4df1ba00-e829-47b1-9542-1eac7918cc25",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "def ask_llm(prompt):\n",
+    "    response = ollama.chat(\n",
+    "        model=model,\n",
+    "        messages=[\n",
+    "            {\n",
+    "                \"role\": \"user\",\n",
+    "                \"content\": prompt,\n",
+    "            }\n",
+    "        ],\n",
+    "        stream=True\n",
+    "    )\n",
+    "\n",
+    "    for res in response:\n",
+    "        print(res[\"message\"][\"content\"], end=\"\", flush=True)\n"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "8a8b4c7d-229a-4323-affc-46d7766b368a",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdin",
+     "output_type": "stream",
+     "text": [
+      "Enter the query: what are the technologies mentioned in the doc\n"
+     ]
+    },
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "I'll do my best to answer your question based on the provided contexts.\n",
+      "\n",
+      "According to the provided documents, the technologies mentioned are:\n",
+      "\n",
+      "* Docker\n",
+      "* Kubernetes\n",
+      "* AWS (SageMaker)\n",
+      "* CI/CD pipelines\n",
+      "* MLflow\n",
+      "* PyTorch\n",
+      "* TensorFlow\n",
+      "* Scikit-Learn\n",
+      "* Transformers (Hugging Face)\n",
+      "\n",
+      "Please let me know what specific question you have!"
+     ]
+    }
+   ],
+   "source": [
+    "while True:\n",
+    "    retriver = vector_store.as_retriever()\n",
+    "    query = input(\"Enter the query:\")\n",
+    "    context = retriver.invoke(query)\n",
+    "    finalprompt = f\"\"\"you are a rag assistant and you need to answer questions on provided contexts only.if answer is not available in provided context then gently respond \" i don't know\".\n",
+    "\n",
+    "        The input is {query}\n",
+    "        The retrived context are {context}\n",
+    "    \"\"\"\n",
+    "    ask_llm(finalprompt)"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "5eae9bfe-2958-4f7c-905c-e16e7ea6dfde",
+   "metadata": {},
+   "outputs": [],
+   "source": []
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "c8a02317-8cd9-42ec-885f-a727cc9ac9cd",
+   "metadata": {},
+   "outputs": [],
+   "source": []
+  }
+ ],
+ "metadata": {
+  "kernelspec": {
+   "display_name": "Python 3 (ipykernel)",
+   "language": "python",
+   "name": "python3"
+  },
+  "language_info": {
+   "codemirror_mode": {
+    "name": "ipython",
+    "version": 3
+   },
+   "file_extension": ".py",
+   "mimetype": "text/x-python",
+   "name": "python",
+   "nbconvert_exporter": "python",
+   "pygments_lexer": "ipython3",
+   "version": "3.14.3"
+  }
+ },
+ "nbformat": 4,
+ "nbformat_minor": 5
+}
